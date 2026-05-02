@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minexo - Advanced Mining Platform</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <!-- Auth Container -->
+  <div id="authContainer" class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1 class="logo">⛏️ MINEXO</h1>
+        <p class="tagline">Unlock Your Mining Potential</p>
+      </div>
+
+      <!-- Login Form -->
+      <div id="loginForm" class="auth-form active">
+        <h2>Login to Your Account</h2>
+        <form id="loginFormElement">
+          <input
+            type="email"
+            placeholder="Email Address"
+            id="loginEmail"
+            required
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            id="loginPassword"
+            required
+          />
+          <button type="submit" class="btn-primary">Login</button>
+        </form>
+        <p>
+          Don't have an account?
+          <a href="#" onclick="switchForm(event)">Sign Up</a>
+        </p>
+      </div>
+
+      <!-- Signup Form -->
+      <div id="signupForm" class="auth-form">
+        <h2>Create Your Account</h2>
+        <form id="signupFormElement">
+          <input
+            type="email"
+            placeholder="Email Address"
+            id="signupEmail"
+            required
+          />
+          <input
+            type="password"
+            placeholder="Password (min 6 chars)"
+            id="signupPassword"
+            required
+          />
+          <input
+            type="text"
+            placeholder="Referral Code (Optional)"
+            id="referralCode"
+          />
+          <button type="submit" class="btn-primary">Create Account</button>
+        </form>
+        <p>
+          Already have an account?
+          <a href="#" onclick="switchForm(event)">Login</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Background Animation -->
+    <div class="bg-animation">
+      <div class="floating-cube"></div>
+      <div class="floating-cube"></div>
+      <div class="floating-cube"></div>
+    </div>
+  </div>
+
+  <!-- Dashboard Container -->
+  <div id="dashboardContainer" class="dashboard-container" style="display: none">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>MINEXO</h2>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+      </div>
+      <nav class="sidebar-nav">
+        <a
+          href="#"
+          class="nav-link active"
+          onclick="showSection(event, 'dashboard')"
+        >
+          📊 Dashboard
+        </a>
+        <a href="#" class="nav-link" onclick="showSection(event, 'deposit')">
+          💳 Deposit
+        </a>
+        <a href="#" class="nav-link" onclick="showSection(event, 'mining')">
+          ⛏️ Mining
+        </a>
+        <a href="#" class="nav-link" onclick="showSection(event, 'withdraw')">
+          💸 Withdraw
+        </a>
+        <a href="#" class="nav-link" onclick="showSection(event, 'referral')">
+          🔗 Referral
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Header -->
+      <header class="dashboard-header">
+        <h1>Welcome to Minexo Mining</h1>
+        <div class="user-info">
+          <span id="userEmail"></span>
+          <div class="notification-bell">
+            <span>🔔</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="content-section active">
+        <div class="dashboard-grid">
+          <!-- Balance Cards -->
+          <div class="card balance-card">
+            <div class="card-icon">💰</div>
+            <div class="card-content">
+              <h3>Main Balance</h3>
+              <p class="balance-amount" id="mainBalance">$0.00</p>
+              <small>Available for withdrawal</small>
+            </div>
+          </div>
+
+          <div class="card balance-card">
+            <div class="card-icon">⛏️</div>
+            <div class="card-content">
+              <h3>Mined Balance</h3>
+              <p class="balance-amount" id="minedBalance">$0.00</p>
+              <small>Ready to claim</small>
+            </div>
+          </div>
+
+          <div class="card balance-card">
+            <div class="card-icon">🎁</div>
+            <div class="card-content">
+              <h3>Referral Commission</h3>
+              <p class="balance-amount" id="referralCommission">$0.00</p>
+              <small>From referrals</small>
+            </div>
+          </div>
+
+          <!-- Active Plan -->
+          <div class="card active-plan-card">
+            <h3>Active Mining Plan</h3>
+            <div id="activePlanContent">
+              <p style="text-align: center; color: #999">No active plan</p>
+            </div>
+          </div>
+
+          <!-- Mining Plans -->
+          <div class="card plans-card">
+            <h3>Available Mining Plans</h3>
+            <div id="plansContainer" class="plans-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Deposit Section -->
+      <section id="deposit" class="content-section">
+        <div class="card">
+          <h2>Deposit & Start Mining</h2>
+          <form id="depositForm">
+            <div class="form-group">
+              <label>Deposit Amount ($)</label>
+              <input
+                type="number"
+                id="depositAmount"
+                min="1"
+                step="0.01"
+                required
+              />
+              <small id="planInfo"></small>
+            </div>
+            <div class="plan-details" id="planDetailsDeposit"></div>
+            <button type="submit" class="btn-primary">Create Payment Invoice</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Mining Section -->
+      <section id="mining" class="content-section">
+        <div class="card">
+          <h2>Claim Your Daily ROI</h2>
+          <div id="miningStatsContainer">
+            <div class="mining-stat">
+              <span>Daily ROI Available:</span>
+              <span id="dailyROIAvailable">$0.00</span>
+            </div>
+            <div class="mining-stat">
+              <span>Mining Power:</span>
+              <span id="miningPower">0 GH/s</span>
+            </div>
+            <button id="claimROIBtn" class="btn-primary" onclick="claimROI()">
+              Claim Daily ROI
+            </button>
+          </div>
+
+          <h3 style="margin-top: 30px">Transfer Mined Balance to Main</h3>
+          <button class="btn-secondary" onclick="transferMinedToMain()">
+            Transfer All Mined Balance
+          </button>
+
+          <h3 style="margin-top: 30px">Mining History</h3>
+          <div id="miningHistoryContainer"></div>
+        </div>
+      </section>
+
+      <!-- Withdraw Section -->
+      <section id="withdraw" class="content-section">
+        <div class="card">
+          <h2>Withdraw Funds</h2>
+          <form id="withdrawForm">
+            <div class="form-group">
+              <label>Available Balance: <span id="availableBalance">$0.00</span></label>
+              <label>Withdrawal Amount ($)</label>
+              <input
+                type="number"
+                id="withdrawAmount"
+                min="1"
+                step="0.01"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label>Wallet Address (USDT)</label>
+              <input
+                type="text"
+                id="walletAddress"
+                placeholder="0x..."
+                required
+              />
+            </div>
+            <button type="submit" class="btn-primary">Request Withdrawal</button>
+          </form>
+          <div class="withdrawal-info">
+            <p>⏱️ Minimum withdrawal: $1</p>
+            <p>⏳ Frequency: Once per 24 hours</p>
+            <p>💱 All withdrawals are in USDT</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Referral Section -->
+      <section id="referral" class="content-section">
+        <div class="card">
+          <h2>Your Referral Program</h2>
+          <div class="referral-info">
+            <h3>Share & Earn 10%</h3>
+            <p>Invite friends and earn 10% commission on their deposits!</p>
+            <div class="referral-link-box">
+              <input
+                type="text"
+                id="referralLink"
+                readonly
+                class="referral-link-input"
+              />
+              <button
+                type="button"
+                class="btn-secondary"
+                onclick="copyReferralLink()"
+              >
+                Copy Link
+              </button>
+            </div>
+          </div>
+          <h3 style="margin-top: 30px">Referral Statistics</h3>
+          <div class="referral-stats">
+            <div class="stat-box">
+              <span>Total Referrals</span>
+              <span id="totalReferrals">0</span>
+            </div>
+            <div class="stat-box">
+              <span>Commission Earned</span>
+              <span id="totalCommission">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/mining.js"></script>
+</body>
+</html>
